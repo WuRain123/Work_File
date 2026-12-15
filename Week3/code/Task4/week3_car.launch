@@ -1,0 +1,13 @@
+<launch>
+  <!-- 重载保存的世界 -->
+  <include file="$(find gazebo_ros)/launch/empty_world.launch">
+    <arg name="world_name" value="$(find beginner_tutorials)/worlds/week3.world"/>
+    <arg name="use_sim_time" value="true"/>
+  </include>
+
+  <!-- 加载车模并生成到 Gazebo -->
+  <param name="robot_description"
+         command="cat $(find beginner_tutorials)/urdf/week3_car.urdf"/>
+  <node name="spawn_model" pkg="gazebo_ros" type="spawn_model"
+        args="-urdf -model week3_car -param robot_description" output="screen"/>
+</launch>
